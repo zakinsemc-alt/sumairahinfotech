@@ -14,18 +14,29 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileToggle = document.getElementById('mobileToggle');
   const navMenu = document.getElementById('navMenu');
 
-  if (mobileToggle && navMenu) {
-    mobileToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('active');
+  if (mobileToggle) {
+    mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMobileNav();
     });
+  }
 
-    // Close menu when clicking link
+  if (navMenu) {
+    // Close menu when clicking any nav link
     navMenu.querySelectorAll('.nav-link').forEach(link => {
       link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
+        closeMobileNav();
       });
     });
   }
+
+  // Close nav on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeMobileNav();
+      closeQuoteModal();
+    }
+  });
 
   // Sticky Navbar shadow on scroll
   const navbar = document.getElementById('navbar');
@@ -156,6 +167,32 @@ function applyCatalogFilters() {
 /* ==========================================================================
    Modal Dialog Logic
    ========================================================================== */
+/* ==========================================================================
+   Mobile Navigation Controls
+   ========================================================================== */
+function toggleMobileNav() {
+  const navMenu = document.getElementById('navMenu');
+  const navBackdrop = document.getElementById('navBackdrop');
+  const mobileToggle = document.getElementById('mobileToggle');
+  if (!navMenu) return;
+
+  const isActive = navMenu.classList.toggle('active');
+  if (navBackdrop) navBackdrop.classList.toggle('active', isActive);
+  if (mobileToggle) mobileToggle.classList.toggle('active', isActive);
+  document.body.classList.toggle('nav-open', isActive);
+}
+
+function closeMobileNav() {
+  const navMenu = document.getElementById('navMenu');
+  const navBackdrop = document.getElementById('navBackdrop');
+  const mobileToggle = document.getElementById('mobileToggle');
+
+  if (navMenu) navMenu.classList.remove('active');
+  if (navBackdrop) navBackdrop.classList.remove('active');
+  if (mobileToggle) mobileToggle.classList.remove('active');
+  document.body.classList.remove('nav-open');
+}
+
 function openQuoteModal(serviceName = 'General IT Consultation') {
   const modal = document.getElementById('quoteModal');
   const modalServiceInput = document.getElementById('modalService');

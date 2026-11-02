@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#061533">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Sumairah Infotech | Smart IT Solutions For Your Business | Guwahati, Assam</title>
   
   <!-- SEO Meta Tags -->
@@ -73,6 +76,15 @@
           <li><a href="#clients" class="nav-link">Our Clients</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
+          <li class="mobile-menu-cta">
+            <button type="button" class="btn btn-primary" onclick="openQuoteModal(); closeMobileNav();" style="width: 100%; justify-content: center; padding: 12px 18px;">
+              <span>Get a Quick Quote</span>
+            </button>
+            <a href="tel:+918486162447" class="btn btn-outline" style="width: 100%; justify-content: center; font-size: 0.9rem; padding: 10px 18px; margin-top: 8px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              Call +91 84861 62447
+            </a>
+          </li>
         </ul>
       </nav>
 
@@ -91,6 +103,7 @@
       </div>
     </div>
   </header>
+  <div class="nav-backdrop" id="navBackdrop" onclick="closeMobileNav()"></div>
 
   <!-- Hero Section -->
   <section class="hero" id="home">
