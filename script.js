@@ -362,6 +362,9 @@ function setupClientsFilter() {
       applyClientFilters();
     });
   }
+
+  // Ensure initial client state and count are accurate on load
+  applyClientFilters();
 }
 
 function applyClientFilters() {
