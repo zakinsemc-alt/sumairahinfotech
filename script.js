@@ -78,6 +78,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Setup Catalog Filter & Search
   setupCatalogFilter();
+
+  // Setup Clients Directory Filter & Search
+  setupClientsFilter();
 });
 
 /* ==========================================================================
@@ -277,3 +280,83 @@ function showToast(message) {
     }, 4500);
   }
 }
+
+/* ==========================================================================
+   Clients Directory Filter & Real-Time Search Logic
+   ========================================================================== */
+let activeClientSector = 'all';
+let clientSearchQuery = '';
+
+function setupClientsFilter() {
+  const clientTabBtns = document.querySelectorAll('.client-tab-btn');
+  const clientSearchInput = document.getElementById('clientSearch');
+  const clearSearchBtn = document.getElementById('clearClientSearch');
+
+  clientTabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      clientTabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeClientSector = btn.getAttribute('data-sector');
+      applyClientFilters();
+    });
+  });
+
+  if (clientSearchInput) {
+    clientSearchInput.addEventListener('input', (e) => {
+      clientSearchQuery = e.target.value.toLowerCase().trim();
+      applyClientFilters();
+    });
+  }
+
+  if (clearSearchBtn) {
+    clearSearchBtn.addEventListener('click', () => {
+      if (clientSearchInput) {
+        clientSearchInput.value = '';
+      }
+      clientSearchQuery = '';
+      activeClientSector = 'all';
+      clientTabBtns.forEach(b => {
+        if (b.getAttribute('data-sector') === 'all') {
+          b.classList.add('active');
+        } else {
+          b.classList.remove('active');
+        }
+      });
+      applyClientFilters();
+    });
+  }
+}
+
+function applyClientFilters() {
+  const cards = document.querySelectorAll('.client-card');
+  const counter = document.getElementById('clientResultsCount');
+  const emptyMsg = document.getElementById('noClientsMessage');
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const cardSector = card.getAttribute('data-sector');
+    const name = (card.getAttribute('data-name') || '').toLowerCase();
+    const sectorText = (card.querySelector('.client-sector-tag')?.textContent || '').toLowerCase();
+
+    const matchesSector = (activeClientSector === 'all' || cardSector === activeClientSector);
+    const matchesSearch = clientSearchQuery === '' || 
+                          name.includes(clientSearchQuery) || 
+                          sectorText.includes(clientSearchQuery);
+
+    if (matchesSector && matchesSearch) {
+      card.style.display = 'flex';
+      visibleCount++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  if (counter) {
+    counter.textContent = visibleCount;
+  }
+
+  if (emptyMsg) {
+    emptyMsg.style.display = (visibleCount === 0) ? 'block' : 'none';
+  }
+}
+
