@@ -1,0 +1,22 @@
+{
+  "name": "sumairah-infotech-website",
+  "version": "1.0.0",
+  "description": "Smart IT Solutions For Your Business | Sumairah Infotech",
+  "main": "launch.js",
+  "scripts": {
+    "build": "node build.js",
+    "compile": "node build.js",
+    "start": "node launch.js",
+    "launch": "node build.js && node launch.js",
+    "serve": "node launch.js"
+  },
+  "keywords": [
+    "sumairah-infotech",
+    "it-solutions",
+    "cctv",
+    "networking",
+    "biometrics"
+  ],
+  "author": "Sumairah Infotech",
+  "license": "ISC"
+}
