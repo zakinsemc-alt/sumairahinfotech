@@ -1819,26 +1819,29 @@
           <h3>Request a Quotation</h3>
           <p>Fill out the form below and our team will get in touch with you shortly.</p>
 
-          <form id="quoteForm" onsubmit="handleFormSubmit(event)">
+          <form id="quoteForm" name="quoteForm" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleFormSubmit(event)">
+            <input type="hidden" name="form-name" value="quoteForm" />
+            <input type="hidden" name="subject" value="New Quotation Request via Website - Sumairah Infotech" />
+            <p style="display:none;"><label>Don't fill this out: <input name="bot-field" /></label></p>
             <div class="form-grid">
               <div class="form-group">
                 <label for="fullName">Your Name *</label>
-                <input type="text" id="fullName" required placeholder="e.g. Rahul Sharma">
+                <input type="text" id="fullName" name="name" required placeholder="e.g. Rahul Sharma">
               </div>
 
               <div class="form-group">
                 <label for="phoneNumber">Phone Number / WhatsApp *</label>
-                <input type="tel" id="phoneNumber" required placeholder="+91 98765 43210">
+                <input type="tel" id="phoneNumber" name="phone" required placeholder="+91 98765 43210">
               </div>
 
               <div class="form-group">
                 <label for="emailAddress">Email Address</label>
-                <input type="email" id="emailAddress" placeholder="name@company.com">
+                <input type="email" id="emailAddress" name="email" placeholder="name@company.com">
               </div>
 
               <div class="form-group">
                 <label for="serviceSelect">Service of Interest *</label>
-                <select id="serviceSelect" required>
+                <select id="serviceSelect" name="service" required>
                   <option value="">Select a Product / Service</option>
                   <option value="CCTV Surveillance Systems">CCTV Surveillance Systems</option>
                   <option value="Intelligent Alarm System">Intelligent Alarm System</option>
@@ -1866,7 +1869,7 @@
 
               <div class="form-group full-width">
                 <label for="projectDetails">Project Requirements / Details</label>
-                <textarea id="projectDetails" rows="4" placeholder="Tell us about your project requirements, quantities, or venue details..."></textarea>
+                <textarea id="projectDetails" name="message" rows="4" placeholder="Tell us about your project requirements, quantities, or venue details..."></textarea>
               </div>
             </div>
 
@@ -1949,8 +1952,12 @@
         <div>
           © <span id="currentYear"></span> <strong>Sumairah Infotech</strong>. All Rights Reserved.
         </div>
-        <div>
-          Designed & Developed by <strong>Sumairah Infotech (Guwahati, Assam)</strong>
+        <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+          <span>Designed & Developed by <strong>Sumairah Infotech (Guwahati, Assam)</strong></span>
+          <button type="button" onclick="openDatabaseAdminModal()" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #cbd5e1; padding: 4px 10px; border-radius: 4px; font-size: 0.78rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm6 14c0 .5-.47 1.25-2.07 1.83C14.54 19.34 13.3 19.5 12 19.5s-2.54-.16-3.93-.67C6.47 18.25 6 17.5 6 17v-1.63c1.39.69 3.52 1.13 6 1.13s4.61-.44 6-1.13V17zm0-4c0 .5-.47 1.25-2.07 1.83-1.39.51-2.63.67-3.93.67s-2.54-.16-3.93-.67C6.47 14.25 6 13.5 6 13v-1.63c1.39.69 3.52 1.13 6 1.13s4.61-.44 6-1.13V13zm0-4c0 .5-.47 1.25-2.07 1.83-1.39.51-2.63.67-3.93.67s-2.54-.16-3.93-.67C6.47 10.25 6 9.5 6 9V7.37c1.39.69 3.52 1.13 6 1.13s4.61-.44 6-1.13V9zm-6-4c4.42 0 6 .97 6 1.5s-1.58 1.5-6 1.5-6-.97-6-1.5 1.58-1.5 6-1.5z"/></svg>
+            Database Records
+          </button>
         </div>
       </div>
     </div>
@@ -1967,6 +1974,55 @@
     </a>
   </div>
 
+  <!-- Database Records Modal Dialog -->
+  <div class="modal-overlay" id="databaseModal">
+    <div class="modal-card" style="max-width: 780px; width: 92%; max-height: 88vh; display: flex; flex-direction: column;">
+      <button type="button" class="modal-close-btn" onclick="closeDatabaseAdminModal()" aria-label="Close dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-right: 32px; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <h3 style="font-family: var(--font-heading); font-size: 1.3rem; color: #072a5a; margin: 0;">Database Inquiries</h3>
+            <span id="dbStatusBadge" style="font-size: 0.82rem; background: #f8fafc; padding: 2px 8px; border-radius: 12px; border: 1px solid #e2e8f0;">● Checking...</span>
+          </div>
+          <p style="font-size: 0.85rem; color: #64748b; margin-top: 4px; margin-bottom: 0;">Inquiries stored in Netlify Managed Postgres (<span id="dbInquiryCount">0</span> records)</p>
+        </div>
+        <button type="button" onclick="loadDatabaseRecords()" class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 6px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+          Refresh Records
+        </button>
+      </div>
+
+      <div style="flex: 1; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+          <thead>
+            <tr style="background: #f8fafc; border-bottom: 1px solid #cbd5e1; font-size: 0.82rem; color: #475569; text-transform: uppercase; letter-spacing: 0.05em;">
+              <th style="padding: 10px 12px;">Date</th>
+              <th style="padding: 10px 12px;">Name</th>
+              <th style="padding: 10px 12px;">Contact</th>
+              <th style="padding: 10px 12px;">Service & Requirements</th>
+              <th style="padding: 10px 12px;">Status</th>
+            </tr>
+          </thead>
+          <tbody id="dbInquiriesBody">
+            <tr>
+              <td colspan="5" style="text-align: center; padding: 24px; color: #64748b;">
+                Loading inquiries from database...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 14px; font-size: 0.8rem; color: #64748b; display: flex; justify-content: space-between; align-items: center;">
+        <span>Powered by <strong>Netlify Database</strong> (Postgres) + <strong>Drizzle ORM</strong></span>
+        <button type="button" class="btn btn-secondary" onclick="closeDatabaseAdminModal()" style="padding: 6px 14px; font-size: 0.82rem;">Close</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Inquiry Modal Dialog -->
   <div class="modal-overlay" id="quoteModal">
     <div class="modal-card">
@@ -1980,26 +2036,29 @@
         <p style="font-size: 0.88rem; color: #64748b;">Get an immediate quotation or discuss setup details with Sumairah Infotech.</p>
       </div>
 
-      <form id="modalForm" onsubmit="handleModalSubmit(event)">
+      <form id="modalForm" name="quickInquiryForm" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleModalSubmit(event)">
+        <input type="hidden" name="form-name" value="quickInquiryForm" />
+        <input type="hidden" name="subject" value="Quick Service Inquiry via Website - Sumairah Infotech" />
+        <p style="display:none;"><label>Don't fill this out: <input name="bot-field" /></label></p>
         <div style="display: flex; flex-direction: column; gap: 14px;">
           <div class="form-group">
             <label for="modalService">Selected Service</label>
-            <input type="text" id="modalService" readonly style="background: #f1f5f9; font-weight: 600;">
+            <input type="text" id="modalService" name="service" readonly style="background: #f1f5f9; font-weight: 600;">
           </div>
 
           <div class="form-group">
             <label for="modalName">Your Name *</label>
-            <input type="text" id="modalName" required placeholder="Your full name">
+            <input type="text" id="modalName" name="name" required placeholder="Your full name">
           </div>
 
           <div class="form-group">
             <label for="modalPhone">Phone / WhatsApp Number *</label>
-            <input type="tel" id="modalPhone" required placeholder="+91 84861 62447">
+            <input type="tel" id="modalPhone" name="phone" required placeholder="+91 84861 62447">
           </div>
 
           <div class="form-group">
             <label for="modalMsg">Requirements / Message</label>
-            <textarea id="modalMsg" rows="3" placeholder="Number of devices, location in Assam, etc."></textarea>
+            <textarea id="modalMsg" name="message" rows="3" placeholder="Number of devices, location in Assam, etc."></textarea>
           </div>
 
           <div style="display: flex; gap: 10px; margin-top: 8px;">
