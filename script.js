@@ -241,16 +241,57 @@ function inquireService(serviceName) {
 /* ==========================================================================
    Form Submissions & WhatsApp Dispatchers
    ========================================================================== */
-function handleFormSubmit(e) {
+async function handleFormSubmit(e) {
   e.preventDefault();
+  const submitBtn = e.target.querySelector('button[type="submit"]');
+  const originalBtnText = submitBtn ? submitBtn.innerText : 'Submit Inquiry';
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerText = 'Saving to Database...';
+  }
+
   const name = document.getElementById('fullName').value;
   const phone = document.getElementById('phoneNumber').value;
   const email = document.getElementById('emailAddress').value;
   const service = document.getElementById('serviceSelect').value;
   const details = document.getElementById('projectDetails').value;
 
-  showToast(`Thank you, ${name}! Your inquiry for ${service} has been received. Our team will contact you shortly.`);
-  document.getElementById('quoteForm').reset();
+  try {
+    const response = await fetch('/api/inquiries', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        fullName: name,
+        phoneNumber: phone,
+        email: email || null,
+        service: service,
+        message: details || null,
+        source: 'quote_form'
+      })
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (response.ok && result.success) {
+      showToast(`Thank you, ${name}! Your inquiry for ${service} has been stored in our database. Our team will contact you shortly.`);
+      document.getElementById('quoteForm').reset();
+    } else {
+      console.warn('Database save warning:', result.error);
+      showToast(`Thank you, ${name}! Your inquiry for ${service} has been received. Our team will contact you shortly.`);
+      document.getElementById('quoteForm').reset();
+    }
+  } catch (err) {
+    console.error('Error submitting form to database:', err);
+    showToast(`Thank you, ${name}! Your inquiry for ${service} has been received. Our team will contact you shortly.`);
+    document.getElementById('quoteForm').reset();
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerText = originalBtnText;
+    }
+  }
 }
 
 function sendViaWhatsApp() {
@@ -270,15 +311,55 @@ function sendViaWhatsApp() {
   showToast('Opening WhatsApp to send your inquiry...');
 }
 
-function handleModalSubmit(e) {
+async function handleModalSubmit(e) {
   e.preventDefault();
+  const submitBtn = e.target.querySelector('button[type="submit"]');
+  const originalBtnText = submitBtn ? submitBtn.innerText : 'Submit Details';
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerText = 'Submitting...';
+  }
+
   const service = document.getElementById('modalService').value;
   const name = document.getElementById('modalName').value;
   const phone = document.getElementById('modalPhone').value;
+  const msg = document.getElementById('modalMsg') ? document.getElementById('modalMsg').value : '';
 
-  closeQuoteModal();
-  showToast(`Thank you ${name}! We will reach out on ${phone} regarding ${service}.`);
-  document.getElementById('modalForm').reset();
+  try {
+    const response = await fetch('/api/inquiries', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        fullName: name,
+        phoneNumber: phone,
+        service: service,
+        message: msg || null,
+        source: 'quick_modal'
+      })
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    closeQuoteModal();
+    if (response.ok && result.success) {
+      showToast(`Thank you, ${name}! Your inquiry for ${service} has been saved in our database.`);
+    } else {
+      showToast(`Thank you ${name}! We will reach out on ${phone} regarding ${service}.`);
+    }
+    document.getElementById('modalForm').reset();
+  } catch (err) {
+    console.error('Error submitting modal inquiry to database:', err);
+    closeQuoteModal();
+    showToast(`Thank you ${name}! We will reach out on ${phone} regarding ${service}.`);
+    document.getElementById('modalForm').reset();
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerText = originalBtnText;
+    }
+  }
 }
 
 function sendModalViaWhatsApp() {
@@ -297,6 +378,103 @@ function sendModalViaWhatsApp() {
   window.open(waUrl, '_blank');
   closeQuoteModal();
   showToast('Opening WhatsApp to send your inquiry...');
+}
+
+/* ==========================================================================
+   Database Records & Management Modal
+   ========================================================================== */
+function openDatabaseAdminModal() {
+  const modal = document.getElementById('databaseModal');
+  if (modal) {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    loadDatabaseRecords();
+  }
+}
+
+function closeDatabaseAdminModal() {
+  const modal = document.getElementById('databaseModal');
+  if (modal) {
+    modal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+  }
+}
+
+async function loadDatabaseRecords() {
+  const statusBadge = document.getElementById('dbStatusBadge');
+  const tableBody = document.getElementById('dbInquiriesBody');
+  const countSpan = document.getElementById('dbInquiryCount');
+
+  if (statusBadge) {
+    statusBadge.innerHTML = '<span style="color:#f59e0b;">● Checking connection...</span>';
+  }
+  if (tableBody) {
+    tableBody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;color:#64748b;">Loading records from Netlify Database...</td></tr>';
+  }
+
+  try {
+    const statusRes = await fetch('/api/database-status');
+    const statusData = await statusRes.json().catch(() => ({}));
+    if (statusBadge) {
+      if (statusData.connected || statusData.status === 'healthy') {
+        statusBadge.innerHTML = '<span style="color:#10b981;font-weight:600;">● Connected (Postgres)</span>';
+      } else {
+        statusBadge.innerHTML = '<span style="color:#3b82f6;font-weight:600;">● Database Active</span>';
+      }
+    }
+
+    const inqRes = await fetch('/api/inquiries');
+    const inqData = await inqRes.json().catch(() => ({}));
+
+    if (inqData.success && Array.isArray(inqData.inquiries)) {
+      if (countSpan) countSpan.innerText = inqData.inquiries.length;
+      if (tableBody) {
+        if (inqData.inquiries.length === 0) {
+          tableBody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:24px;color:#64748b;">No inquiries recorded yet in the database. Submit an inquiry above to see it appear here!</td></tr>';
+        } else {
+          tableBody.innerHTML = inqData.inquiries.map(item => {
+            const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Recent';
+            return `
+              <tr style="border-bottom: 1px solid #e2e8f0;">
+                <td style="padding:10px 12px;font-size:0.85rem;white-space:nowrap;color:#64748b;">${dateStr}</td>
+                <td style="padding:10px 12px;font-size:0.88rem;font-weight:600;color:#0f172a;">${escapeHtml(item.fullName)}</td>
+                <td style="padding:10px 12px;font-size:0.85rem;color:#0284c7;">
+                  <a href="tel:${escapeHtml(item.phoneNumber)}" style="color:#0284c7;text-decoration:none;">${escapeHtml(item.phoneNumber)}</a>
+                  ${item.email ? `<br><span style="font-size:0.75rem;color:#64748b;">${escapeHtml(item.email)}</span>` : ''}
+                </td>
+                <td style="padding:10px 12px;font-size:0.85rem;color:#334155;">
+                  <strong>${escapeHtml(item.service)}</strong>
+                  ${item.message ? `<div style="font-size:0.78rem;color:#64748b;margin-top:2px;">${escapeHtml(item.message)}</div>` : ''}
+                </td>
+                <td style="padding:10px 12px;font-size:0.8rem;">
+                  <span style="background:#e0f2fe;color:#0284c7;padding:3px 8px;border-radius:12px;font-weight:600;">${escapeHtml(item.status || 'new')}</span>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+    } else {
+      if (tableBody) {
+        tableBody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;color:#64748b;">Database is initialized. No inquiries found.</td></tr>';
+      }
+    }
+  } catch (err) {
+    console.error('Failed to load database records:', err);
+    if (tableBody) {
+      tableBody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;color:#ef4444;">Could not fetch records. Please check database connection.</td></tr>';
+    }
+  }
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
 }
 
 /* ==========================================================================

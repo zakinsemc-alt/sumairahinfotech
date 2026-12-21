@@ -1949,8 +1949,12 @@
         <div>
           © <span id="currentYear"></span> <strong>Sumairah Infotech</strong>. All Rights Reserved.
         </div>
-        <div>
-          Designed & Developed by <strong>Sumairah Infotech (Guwahati, Assam)</strong>
+        <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+          <span>Designed & Developed by <strong>Sumairah Infotech (Guwahati, Assam)</strong></span>
+          <button type="button" onclick="openDatabaseAdminModal()" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #cbd5e1; padding: 4px 10px; border-radius: 4px; font-size: 0.78rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm6 14c0 .5-.47 1.25-2.07 1.83C14.54 19.34 13.3 19.5 12 19.5s-2.54-.16-3.93-.67C6.47 18.25 6 17.5 6 17v-1.63c1.39.69 3.52 1.13 6 1.13s4.61-.44 6-1.13V17zm0-4c0 .5-.47 1.25-2.07 1.83-1.39.51-2.63.67-3.93.67s-2.54-.16-3.93-.67C6.47 14.25 6 13.5 6 13v-1.63c1.39.69 3.52 1.13 6 1.13s4.61-.44 6-1.13V13zm0-4c0 .5-.47 1.25-2.07 1.83-1.39.51-2.63.67-3.93.67s-2.54-.16-3.93-.67C6.47 10.25 6 9.5 6 9V7.37c1.39.69 3.52 1.13 6 1.13s4.61-.44 6-1.13V9zm-6-4c4.42 0 6 .97 6 1.5s-1.58 1.5-6 1.5-6-.97-6-1.5 1.58-1.5 6-1.5z"/></svg>
+            Database Records
+          </button>
         </div>
       </div>
     </div>
@@ -1965,6 +1969,55 @@
       <span class="fab-tooltip">Chat with us on WhatsApp</span>
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.25-1.49-1.4-1.74-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.13.17 1.76 2.68 4.25 3.76.59.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.3z"/></svg>
     </a>
+  </div>
+
+  <!-- Database Records Modal Dialog -->
+  <div class="modal-overlay" id="databaseModal">
+    <div class="modal-card" style="max-width: 780px; width: 92%; max-height: 88vh; display: flex; flex-direction: column;">
+      <button type="button" class="modal-close-btn" onclick="closeDatabaseAdminModal()" aria-label="Close dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-right: 32px; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <h3 style="font-family: var(--font-heading); font-size: 1.3rem; color: #072a5a; margin: 0;">Database Inquiries</h3>
+            <span id="dbStatusBadge" style="font-size: 0.82rem; background: #f8fafc; padding: 2px 8px; border-radius: 12px; border: 1px solid #e2e8f0;">● Checking...</span>
+          </div>
+          <p style="font-size: 0.85rem; color: #64748b; margin-top: 4px; margin-bottom: 0;">Inquiries stored in Netlify Managed Postgres (<span id="dbInquiryCount">0</span> records)</p>
+        </div>
+        <button type="button" onclick="loadDatabaseRecords()" class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 6px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+          Refresh Records
+        </button>
+      </div>
+
+      <div style="flex: 1; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+          <thead>
+            <tr style="background: #f8fafc; border-bottom: 1px solid #cbd5e1; font-size: 0.82rem; color: #475569; text-transform: uppercase; letter-spacing: 0.05em;">
+              <th style="padding: 10px 12px;">Date</th>
+              <th style="padding: 10px 12px;">Name</th>
+              <th style="padding: 10px 12px;">Contact</th>
+              <th style="padding: 10px 12px;">Service & Requirements</th>
+              <th style="padding: 10px 12px;">Status</th>
+            </tr>
+          </thead>
+          <tbody id="dbInquiriesBody">
+            <tr>
+              <td colspan="5" style="text-align: center; padding: 24px; color: #64748b;">
+                Loading inquiries from database...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 14px; font-size: 0.8rem; color: #64748b; display: flex; justify-content: space-between; align-items: center;">
+        <span>Powered by <strong>Netlify Database</strong> (Postgres) + <strong>Drizzle ORM</strong></span>
+        <button type="button" class="btn btn-secondary" onclick="closeDatabaseAdminModal()" style="padding: 6px 14px; font-size: 0.82rem;">Close</button>
+      </div>
+    </div>
   </div>
 
   <!-- Inquiry Modal Dialog -->
