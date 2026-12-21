@@ -1819,26 +1819,29 @@
           <h3>Request a Quotation</h3>
           <p>Fill out the form below and our team will get in touch with you shortly.</p>
 
-          <form id="quoteForm" onsubmit="handleFormSubmit(event)">
+          <form id="quoteForm" name="quoteForm" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleFormSubmit(event)">
+            <input type="hidden" name="form-name" value="quoteForm" />
+            <input type="hidden" name="subject" value="New Quotation Request via Website - Sumairah Infotech" />
+            <p style="display:none;"><label>Don't fill this out: <input name="bot-field" /></label></p>
             <div class="form-grid">
               <div class="form-group">
                 <label for="fullName">Your Name *</label>
-                <input type="text" id="fullName" required placeholder="e.g. Rahul Sharma">
+                <input type="text" id="fullName" name="name" required placeholder="e.g. Rahul Sharma">
               </div>
 
               <div class="form-group">
                 <label for="phoneNumber">Phone Number / WhatsApp *</label>
-                <input type="tel" id="phoneNumber" required placeholder="+91 98765 43210">
+                <input type="tel" id="phoneNumber" name="phone" required placeholder="+91 98765 43210">
               </div>
 
               <div class="form-group">
                 <label for="emailAddress">Email Address</label>
-                <input type="email" id="emailAddress" placeholder="name@company.com">
+                <input type="email" id="emailAddress" name="email" placeholder="name@company.com">
               </div>
 
               <div class="form-group">
                 <label for="serviceSelect">Service of Interest *</label>
-                <select id="serviceSelect" required>
+                <select id="serviceSelect" name="service" required>
                   <option value="">Select a Product / Service</option>
                   <option value="CCTV Surveillance Systems">CCTV Surveillance Systems</option>
                   <option value="Intelligent Alarm System">Intelligent Alarm System</option>
@@ -1866,7 +1869,7 @@
 
               <div class="form-group full-width">
                 <label for="projectDetails">Project Requirements / Details</label>
-                <textarea id="projectDetails" rows="4" placeholder="Tell us about your project requirements, quantities, or venue details..."></textarea>
+                <textarea id="projectDetails" name="message" rows="4" placeholder="Tell us about your project requirements, quantities, or venue details..."></textarea>
               </div>
             </div>
 
@@ -2033,26 +2036,29 @@
         <p style="font-size: 0.88rem; color: #64748b;">Get an immediate quotation or discuss setup details with Sumairah Infotech.</p>
       </div>
 
-      <form id="modalForm" onsubmit="handleModalSubmit(event)">
+      <form id="modalForm" name="quickInquiryForm" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleModalSubmit(event)">
+        <input type="hidden" name="form-name" value="quickInquiryForm" />
+        <input type="hidden" name="subject" value="Quick Service Inquiry via Website - Sumairah Infotech" />
+        <p style="display:none;"><label>Don't fill this out: <input name="bot-field" /></label></p>
         <div style="display: flex; flex-direction: column; gap: 14px;">
           <div class="form-group">
             <label for="modalService">Selected Service</label>
-            <input type="text" id="modalService" readonly style="background: #f1f5f9; font-weight: 600;">
+            <input type="text" id="modalService" name="service" readonly style="background: #f1f5f9; font-weight: 600;">
           </div>
 
           <div class="form-group">
             <label for="modalName">Your Name *</label>
-            <input type="text" id="modalName" required placeholder="Your full name">
+            <input type="text" id="modalName" name="name" required placeholder="Your full name">
           </div>
 
           <div class="form-group">
             <label for="modalPhone">Phone / WhatsApp Number *</label>
-            <input type="tel" id="modalPhone" required placeholder="+91 84861 62447">
+            <input type="tel" id="modalPhone" name="phone" required placeholder="+91 84861 62447">
           </div>
 
           <div class="form-group">
             <label for="modalMsg">Requirements / Message</label>
-            <textarea id="modalMsg" rows="3" placeholder="Number of devices, location in Assam, etc."></textarea>
+            <textarea id="modalMsg" name="message" rows="3" placeholder="Number of devices, location in Assam, etc."></textarea>
           </div>
 
           <div style="display: flex; gap: 10px; margin-top: 8px;">

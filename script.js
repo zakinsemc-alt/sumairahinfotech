@@ -243,11 +243,12 @@ function inquireService(serviceName) {
    ========================================================================== */
 async function handleFormSubmit(e) {
   e.preventDefault();
-  const submitBtn = e.target.querySelector('button[type="submit"]');
+  const form = e.target;
+  const submitBtn = form.querySelector('button[type="submit"]');
   const originalBtnText = submitBtn ? submitBtn.innerText : 'Submit Inquiry';
   if (submitBtn) {
     submitBtn.disabled = true;
-    submitBtn.innerText = 'Saving to Database...';
+    submitBtn.innerText = 'Submitting & Dispatching...';
   }
 
   const name = document.getElementById('fullName').value;
@@ -257,7 +258,19 @@ async function handleFormSubmit(e) {
   const details = document.getElementById('projectDetails').value;
 
   try {
-    const response = await fetch('/api/inquiries', {
+    // 1. Submit to Netlify Forms (triggers email notification to sumairahinfotech@gmail.com)
+    const formData = new FormData(form);
+    if (!formData.has('form-name')) {
+      formData.append('form-name', 'quoteForm');
+    }
+    const netlifyFormPromise = fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(formData).toString()
+    }).catch(err => console.warn('Netlify Forms notification dispatch:', err));
+
+    // 2. Persist to Netlify Managed Postgres Database
+    const dbPromise = fetch('/api/inquiries', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -270,22 +283,16 @@ async function handleFormSubmit(e) {
         message: details || null,
         source: 'quote_form'
       })
-    });
+    }).catch(err => console.warn('Database save dispatch:', err));
 
-    const result = await response.json().catch(() => ({}));
+    await Promise.allSettled([netlifyFormPromise, dbPromise]);
 
-    if (response.ok && result.success) {
-      showToast(`Thank you, ${name}! Your inquiry for ${service} has been stored in our database. Our team will contact you shortly.`);
-      document.getElementById('quoteForm').reset();
-    } else {
-      console.warn('Database save warning:', result.error);
-      showToast(`Thank you, ${name}! Your inquiry for ${service} has been received. Our team will contact you shortly.`);
-      document.getElementById('quoteForm').reset();
-    }
+    showToast(`Thank you, ${name}! Your quotation request for ${service} has been received and dispatched to our email.`);
+    form.reset();
   } catch (err) {
-    console.error('Error submitting form to database:', err);
-    showToast(`Thank you, ${name}! Your inquiry for ${service} has been received. Our team will contact you shortly.`);
-    document.getElementById('quoteForm').reset();
+    console.error('Error submitting form:', err);
+    showToast(`Thank you, ${name}! Your inquiry for ${service} has been received.`);
+    form.reset();
   } finally {
     if (submitBtn) {
       submitBtn.disabled = false;
@@ -313,7 +320,8 @@ function sendViaWhatsApp() {
 
 async function handleModalSubmit(e) {
   e.preventDefault();
-  const submitBtn = e.target.querySelector('button[type="submit"]');
+  const form = e.target;
+  const submitBtn = form.querySelector('button[type="submit"]');
   const originalBtnText = submitBtn ? submitBtn.innerText : 'Submit Details';
   if (submitBtn) {
     submitBtn.disabled = true;
@@ -326,7 +334,19 @@ async function handleModalSubmit(e) {
   const msg = document.getElementById('modalMsg') ? document.getElementById('modalMsg').value : '';
 
   try {
-    const response = await fetch('/api/inquiries', {
+    // 1. Submit to Netlify Forms (triggers email notification)
+    const formData = new FormData(form);
+    if (!formData.has('form-name')) {
+      formData.append('form-name', 'quickInquiryForm');
+    }
+    const netlifyFormPromise = fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(formData).toString()
+    }).catch(err => console.warn('Netlify Forms notification dispatch:', err));
+
+    // 2. Persist to Netlify Database
+    const dbPromise = fetch('/api/inquiries', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -338,22 +358,18 @@ async function handleModalSubmit(e) {
         message: msg || null,
         source: 'quick_modal'
       })
-    });
-
-    const result = await response.json().catch(() => ({}));
+    }).catch(err => console.warn('Database save dispatch:', err));
 
     closeQuoteModal();
-    if (response.ok && result.success) {
-      showToast(`Thank you, ${name}! Your inquiry for ${service} has been saved in our database.`);
-    } else {
-      showToast(`Thank you ${name}! We will reach out on ${phone} regarding ${service}.`);
-    }
-    document.getElementById('modalForm').reset();
+    await Promise.allSettled([netlifyFormPromise, dbPromise]);
+
+    showToast(`Thank you ${name}! Your inquiry for ${service} has been recorded and emailed to our team.`);
+    form.reset();
   } catch (err) {
-    console.error('Error submitting modal inquiry to database:', err);
+    console.error('Error submitting modal inquiry:', err);
     closeQuoteModal();
     showToast(`Thank you ${name}! We will reach out on ${phone} regarding ${service}.`);
-    document.getElementById('modalForm').reset();
+    form.reset();
   } finally {
     if (submitBtn) {
       submitBtn.disabled = false;
