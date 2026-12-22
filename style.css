@@ -1325,7 +1325,7 @@ textarea {
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr;
-  max-width: 720px;
+  max-width: 960px;
   margin: 0 auto;
   gap: 40px;
 }
@@ -1334,35 +1334,41 @@ textarea {
   background: #ffffff;
   border-radius: var(--radius-lg);
   border: 1px solid #e2e8f0;
-  padding: 36px 32px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  padding: 40px 36px;
+  box-shadow: 0 10px 30px rgba(2, 132, 199, 0.06);
 }
 
 .contact-info-card h3 {
   font-family: var(--font-heading);
-  font-size: 1.7rem;
+  font-size: 1.75rem;
   font-weight: 800;
   color: #072a5a;
-  margin-bottom: 10px;
+  text-align: center;
+  margin-bottom: 6px;
 }
 
 .contact-info-card p {
   color: #64748b;
   font-size: 0.95rem;
-  margin-bottom: 28px;
+  text-align: center;
+  margin-bottom: 32px;
 }
 
 .contact-details-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
   margin-bottom: 32px;
 }
 
 .contact-detail-row {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
+  gap: 14px;
+  padding: 18px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
 }
 
 .contact-icon-box {
@@ -1393,9 +1399,10 @@ textarea {
 
 .contact-detail-row a,
 .contact-detail-row span {
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   font-weight: 600;
   color: #0f172a;
+  word-break: break-word;
 }
 
 .contact-detail-row a:hover {
@@ -1403,15 +1410,20 @@ textarea {
 }
 
 .location-box-highlight {
-  background: #f1f5f9;
+  background: #f0f9ff;
   border-radius: var(--radius-md);
-  padding: 16px;
+  padding: 16px 20px;
+  border: 1px solid #bae6fd;
   border-left: 4px solid #0284c7;
   font-size: 0.9rem;
   color: #334155;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+}
+
+.location-box-highlight svg {
+  flex-shrink: 0;
 }
 
 /* Contact Form Card */
@@ -2596,6 +2608,15 @@ textarea {
 
   .why-features {
     grid-template-columns: 1fr;
+  }
+
+  .contact-info-card {
+    padding: 28px 20px;
+  }
+
+  .contact-details-list {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .form-grid {
