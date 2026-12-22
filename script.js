@@ -34,7 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeMobileNav();
-      closeQuoteModal();
     }
   });
 
@@ -191,112 +190,6 @@ function closeMobileNav() {
   if (navBackdrop) navBackdrop.classList.remove('active');
   if (mobileToggle) mobileToggle.classList.remove('active');
   document.body.classList.remove('nav-open');
-}
-
-function openQuoteModal(serviceName = 'General IT Consultation') {
-  const modal = document.getElementById('quoteModal');
-  const modalServiceInput = document.getElementById('modalService');
-  const modalTitle = document.getElementById('modalTitle');
-
-  if (modalServiceInput) {
-    modalServiceInput.value = serviceName;
-  }
-  if (modalTitle) {
-    modalTitle.textContent = serviceName !== 'General IT Consultation' ? `Inquire: ${serviceName}` : 'Request a Quote';
-  }
-
-  if (modal) {
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-}
-
-function closeQuoteModal() {
-  const modal = document.getElementById('quoteModal');
-  if (modal) {
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-}
-
-// Close modal when clicking outside card
-window.addEventListener('click', (e) => {
-  const modal = document.getElementById('quoteModal');
-  if (e.target === modal) {
-    closeQuoteModal();
-  }
-});
-
-// Close modal on Escape key
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    closeQuoteModal();
-  }
-});
-
-function inquireService(serviceName) {
-  openQuoteModal(serviceName);
-}
-
-/* ==========================================================================
-   Form Submissions & WhatsApp Dispatchers
-   ========================================================================== */
-function handleFormSubmit(e) {
-  e.preventDefault();
-  const name = document.getElementById('fullName').value;
-  const phone = document.getElementById('phoneNumber').value;
-  const email = document.getElementById('emailAddress').value;
-  const service = document.getElementById('serviceSelect').value;
-  const details = document.getElementById('projectDetails').value;
-
-  showToast(`Thank you, ${name}! Your inquiry for ${service} has been received. Our team will contact you shortly.`);
-  document.getElementById('quoteForm').reset();
-}
-
-function sendViaWhatsApp() {
-  const name = document.getElementById('fullName').value || 'Customer';
-  const phone = document.getElementById('phoneNumber').value || 'Not provided';
-  const service = document.getElementById('serviceSelect').value || 'IT Services';
-  const details = document.getElementById('projectDetails').value || 'None';
-
-  const text = `*New Inquiry via Website - Sumairah Infotech*\n\n` +
-               `*Name:* ${encodeURIComponent(name)}\n` +
-               `*Phone:* ${encodeURIComponent(phone)}\n` +
-               `*Service:* ${encodeURIComponent(service)}\n` +
-               `*Requirements:* ${encodeURIComponent(details)}`;
-
-  const waUrl = `https://wa.me/918486162447?text=${text}`;
-  window.open(waUrl, '_blank');
-  showToast('Opening WhatsApp to send your inquiry...');
-}
-
-function handleModalSubmit(e) {
-  e.preventDefault();
-  const service = document.getElementById('modalService').value;
-  const name = document.getElementById('modalName').value;
-  const phone = document.getElementById('modalPhone').value;
-
-  closeQuoteModal();
-  showToast(`Thank you ${name}! We will reach out on ${phone} regarding ${service}.`);
-  document.getElementById('modalForm').reset();
-}
-
-function sendModalViaWhatsApp() {
-  const service = document.getElementById('modalService').value || 'IT Service';
-  const name = document.getElementById('modalName').value || 'Customer';
-  const phone = document.getElementById('modalPhone').value || 'Not provided';
-  const msg = document.getElementById('modalMsg').value || 'Please share quote and specifications.';
-
-  const text = `*Service Inquiry - Sumairah Infotech*\n\n` +
-               `*Service:* ${encodeURIComponent(service)}\n` +
-               `*Client Name:* ${encodeURIComponent(name)}\n` +
-               `*Contact:* ${encodeURIComponent(phone)}\n` +
-               `*Details:* ${encodeURIComponent(msg)}`;
-
-  const waUrl = `https://wa.me/918486162447?text=${text}`;
-  window.open(waUrl, '_blank');
-  closeQuoteModal();
-  showToast('Opening WhatsApp to send your inquiry...');
 }
 
 /* ==========================================================================
