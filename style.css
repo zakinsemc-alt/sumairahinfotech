@@ -1026,14 +1026,14 @@ textarea {
 
 .btn-card-wa {
   flex: 1;
-  height: 40px;
+  height: 42px;
   gap: 8px;
   border-radius: var(--radius-md);
-  background: #eafbf1;
-  color: #16a34a;
-  border: 1px solid #b7f4cb;
-  font-size: 0.86rem;
-  font-weight: 600;
+  background: #ecfdf5;
+  color: #15803d;
+  border: 1.5px solid #86efac;
+  font-size: 0.88rem;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1043,12 +1043,15 @@ textarea {
 
 .btn-card-wa:hover {
   background: #25d366;
+  border-color: #25d366;
   color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
 }
 
 .btn-card-wa svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
