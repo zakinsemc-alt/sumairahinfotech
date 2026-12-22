@@ -137,11 +137,11 @@ textarea {
    Top Announcement Bar
    ========================================================================== */
 .top-bar {
-  background: linear-gradient(90deg, #051329 0%, #08214d 50%, #051329 100%);
-  color: #cbd5e1;
+  background: linear-gradient(90deg, #eff6ff 0%, #e0f2fe 50%, #ecfeff 100%);
+  color: #334155;
   font-size: 0.8rem;
   padding: 6px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid #bae6fd;
   position: relative;
   z-index: 101;
 }
@@ -164,28 +164,29 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(6, 182, 212, 0.12);
-  color: #38bdf8;
+  background: #ffffff;
+  color: #0284c7;
   padding: 3px 10px;
   border-radius: var(--radius-full);
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.03em;
-  border: 1px solid rgba(6, 182, 212, 0.28);
+  border: 1px solid #bae6fd;
+  box-shadow: 0 1px 3px rgba(2, 132, 199, 0.08);
   white-space: nowrap;
 }
 
 .top-badge svg {
   width: 12px;
   height: 12px;
-  fill: #38bdf8;
+  fill: #0284c7;
 }
 
 .top-item {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #cbd5e1;
+  color: #334155;
   font-size: 0.78rem;
   font-weight: 500;
   white-space: nowrap;
@@ -193,13 +194,13 @@ textarea {
 }
 
 .top-item:hover {
-  color: #38bdf8;
+  color: #0284c7;
 }
 
 .top-item svg {
   width: 13px;
   height: 13px;
-  fill: #00b4d8;
+  fill: #0284c7;
   flex-shrink: 0;
 }
 
@@ -438,24 +439,33 @@ textarea {
 .btn-white {
   background: #ffffff;
   color: #072a5a;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
 }
 
 .btn-white:hover {
-  background: #f8fafc;
+  background: #f0f9ff;
+  border-color: #0284c7;
+  color: #0284c7;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.15);
 }
 
 /* ==========================================================================
-   Hero Section
+   Hero Section - Light Techy Theme
    ========================================================================== */
 .hero {
   position: relative;
-  background: linear-gradient(135deg, #061533 0%, #0a2558 50%, #04122d 100%);
-  color: #ffffff;
+  background-color: #f4f9ff;
+  background-image:
+    radial-gradient(at 88% 12%, rgba(14, 165, 233, 0.16) 0px, transparent 48%),
+    radial-gradient(at 10% 85%, rgba(6, 182, 212, 0.14) 0px, transparent 45%),
+    radial-gradient(rgba(2, 132, 199, 0.15) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  color: #0f172a;
   padding: 70px 0 90px;
   overflow: hidden;
+  border-bottom: 1px solid #e0f2fe;
 }
 
 .hero::before {
@@ -466,7 +476,7 @@ textarea {
   width: 500px;
   height: 500px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.25) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.18) 0%, transparent 70%);
   filter: blur(50px);
   pointer-events: none;
 }
@@ -479,7 +489,7 @@ textarea {
   width: 450px;
   height: 450px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
   filter: blur(50px);
   pointer-events: none;
 }
@@ -499,9 +509,10 @@ textarea {
   gap: 10px;
   padding: 6px 16px;
   border-radius: var(--radius-full);
-  background: rgba(14, 165, 233, 0.15);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  color: #38bdf8;
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+  color: #0284c7;
+  box-shadow: 0 2px 10px rgba(2, 132, 199, 0.08);
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -520,12 +531,13 @@ textarea {
   font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.02em;
+  color: #0f172a;
   margin-bottom: 18px;
 }
 
 .hero-title .highlight {
   display: block;
-  background: linear-gradient(90deg, #38bdf8 0%, #22d3ee 100%);
+  background: linear-gradient(90deg, #0284c7 0%, #06b6d4 55%, #4f46e5 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -534,13 +546,13 @@ textarea {
   font-family: var(--font-heading);
   font-size: 1.35rem;
   font-weight: 600;
-  color: #7dd3fc;
+  color: #0284c7;
   margin-bottom: 16px;
 }
 
 .hero-description {
   font-size: 1.05rem;
-  color: #cbd5e1;
+  color: #475569;
   line-height: 1.7;
   margin-bottom: 32px;
   max-width: 580px;
@@ -557,9 +569,9 @@ textarea {
   position: relative;
   border-radius: 20px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), var(--shadow-glow);
-  background: #091734;
+  border: 2px solid rgba(14, 165, 233, 0.25);
+  box-shadow: 0 25px 50px -12px rgba(2, 132, 199, 0.2), 0 0 30px rgba(6, 182, 212, 0.15);
+  background: #ffffff;
 }
 
 .hero-img {
@@ -575,13 +587,13 @@ textarea {
 
 .hero-floating-badge {
   position: absolute;
-  background: rgba(11, 25, 56, 0.9);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  border: 1px solid #bae6fd;
   border-radius: var(--radius-md);
   padding: 12px 18px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 25px rgba(2, 132, 199, 0.18);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -615,15 +627,15 @@ textarea {
 
 .floating-label {
   font-size: 0.75rem;
-  color: #94a3b8;
-  font-weight: 500;
+  color: #64748b;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
 .floating-val {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
 }
 
 /* ==========================================================================
@@ -1139,14 +1151,22 @@ textarea {
 }
 
 /* ==========================================================================
-   Why Choose Us & Highlights
+   Why Choose Us & Highlights - Light Techy Theme
    ========================================================================== */
 .why-us-section {
   padding: 90px 0;
-  background: linear-gradient(135deg, #071738 0%, #0b2559 100%);
-  color: #ffffff;
+  background-color: #f0f9ff;
+  background-image:
+    radial-gradient(at 15% 20%, rgba(14, 165, 233, 0.14) 0px, transparent 50%),
+    radial-gradient(at 85% 80%, rgba(6, 182, 212, 0.14) 0px, transparent 50%),
+    linear-gradient(rgba(2, 132, 199, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  color: #0f172a;
   position: relative;
   overflow: hidden;
+  border-top: 1px solid #e0f2fe;
+  border-bottom: 1px solid #e0f2fe;
 }
 
 .why-grid {
@@ -1161,15 +1181,18 @@ textarea {
   font-size: 2.5rem;
   font-weight: 800;
   line-height: 1.15;
+  color: #0f172a;
   margin-bottom: 20px;
 }
 
 .why-left h2 span {
-  color: #38bdf8;
+  background: linear-gradient(90deg, #0284c7, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .why-left p {
-  color: #cbd5e1;
+  color: #475569;
   font-size: 1.05rem;
   line-height: 1.7;
   margin-bottom: 30px;
@@ -1182,16 +1205,18 @@ textarea {
 }
 
 .why-item {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e2e8f0;
   padding: 20px;
   border-radius: var(--radius-md);
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.05);
   transition: var(--transition);
 }
 
 .why-item:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(56, 189, 248, 0.4);
+  background: #ffffff;
+  border-color: #38bdf8;
+  box-shadow: 0 10px 25px rgba(2, 132, 199, 0.12);
   transform: translateY(-3px);
 }
 
@@ -1199,8 +1224,8 @@ textarea {
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  background: rgba(14, 165, 233, 0.2);
-  color: #38bdf8;
+  background: #e0f2fe;
+  color: #0284c7;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1217,38 +1242,38 @@ textarea {
   font-size: 1.05rem;
   font-weight: 700;
   margin-bottom: 6px;
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .why-item p {
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: #64748b;
   line-height: 1.5;
   margin-bottom: 0;
 }
 
 .why-right-card {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid #bae6fd;
   border-radius: 24px;
   padding: 40px;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 20px 45px rgba(2, 132, 199, 0.12);
 }
 
 .quote-banner {
   font-family: var(--font-heading);
   font-size: 1.5rem;
   font-weight: 700;
-  color: #38bdf8;
+  color: #0284c7;
   line-height: 1.4;
   margin-bottom: 24px;
   padding-left: 18px;
-  border-left: 4px solid #38bdf8;
+  border-left: 4px solid #0ea5e9;
 }
 
 .quote-sub {
-  color: #e2e8f0;
+  color: #475569;
   font-size: 1rem;
   line-height: 1.7;
   margin-bottom: 28px;
@@ -1258,7 +1283,7 @@ textarea {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #e2e8f0;
   padding-top: 24px;
 }
 
@@ -1270,13 +1295,14 @@ textarea {
   font-family: var(--font-heading);
   font-size: 2rem;
   font-weight: 800;
-  color: #38bdf8;
+  color: #0284c7;
   line-height: 1;
 }
 
 .stat-label {
   font-size: 0.78rem;
-  color: #cbd5e1;
+  color: #64748b;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-top: 6px;
@@ -1453,13 +1479,13 @@ textarea {
 }
 
 /* ==========================================================================
-   Footer
+   Footer - Light Techy Theme
    ========================================================================== */
 .footer {
-  background: #040d1e;
-  color: #cbd5e1;
+  background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+  color: #475569;
   padding: 70px 0 30px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 2px solid #bae6fd;
 }
 
 .footer-grid {
@@ -1471,7 +1497,7 @@ textarea {
 
 .footer-brand p {
   font-size: 0.9rem;
-  color: #94a3b8;
+  color: #475569;
   line-height: 1.6;
   margin-top: 14px;
   margin-bottom: 20px;
@@ -1482,7 +1508,7 @@ textarea {
   font-family: var(--font-heading);
   font-size: 1.1rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin-bottom: 18px;
   position: relative;
   padding-bottom: 8px;
@@ -1507,17 +1533,17 @@ textarea {
 
 .footer-links a {
   font-size: 0.88rem;
-  color: #94a3b8;
+  color: #475569;
   transition: var(--transition);
 }
 
 .footer-links a:hover {
-  color: #38bdf8;
+  color: #0284c7;
   padding-left: 4px;
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid #cbd5e1;
   padding-top: 25px;
   display: flex;
   justify-content: space-between;
@@ -1529,7 +1555,7 @@ textarea {
 }
 
 .footer-bottom strong {
-  color: #e2e8f0;
+  color: #0f172a;
 }
 
 /* ==========================================================================
