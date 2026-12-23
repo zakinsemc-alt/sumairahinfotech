@@ -1315,6 +1315,158 @@ textarea {
 }
 
 /* ==========================================================================
+   Customer Reviews Section - Light Techy Theme
+   ========================================================================== */
+.reviews-section {
+  padding: 90px 0;
+  background: linear-gradient(180deg, #f4f9ff 0%, #ffffff 100%);
+  border-top: 1px solid #e0f2fe;
+  border-bottom: 1px solid #e0f2fe;
+}
+
+.reviews-cta-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid #bae6fd;
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  box-shadow: 0 10px 30px rgba(2, 132, 199, 0.08);
+  margin-bottom: 32px;
+}
+
+.reviews-cta-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.reviews-cta-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0284c7, #06b6d4);
+  color: #fef08a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+}
+
+.reviews-cta-left h3 {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.reviews-cta-left p {
+  font-size: 0.94rem;
+  color: #475569;
+  margin: 0;
+}
+
+.reviews-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.review-placeholder-card {
+  background: #ffffff;
+  border: 1.5px dashed #bae6fd;
+  border-radius: var(--radius-md);
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: var(--transition);
+}
+
+.review-placeholder-card:hover {
+  border-style: solid;
+  border-color: #38bdf8;
+  box-shadow: 0 10px 25px rgba(2, 132, 199, 0.1);
+  transform: translateY(-2px);
+}
+
+.review-slot-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #e0f2fe;
+  color: #0284c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.review-placeholder-card h4 {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.review-placeholder-card p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #64748b;
+  flex: 1;
+}
+
+.review-slot-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0284c7;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+
+@media (max-width: 992px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .reviews-section {
+    padding: 60px 0 70px;
+  }
+
+  .reviews-cta-card {
+    padding: 22px 18px;
+  }
+
+  .reviews-cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .reviews-cta-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
    Contact & Quote Request Section
    ========================================================================== */
 .contact-section {
