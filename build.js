@@ -79,8 +79,8 @@ fs.writeFileSync(path.join(DIST_DIR, 'script.min.js'), minifiedJS, 'utf8');
 
 console.log('[3/5] Compiling and optimizing HTML...');
 let compiledHTML = htmlSource
-  .replace('href="style.css"', 'href="style.min.css"')
-  .replace('src="script.js"', 'src="script.min.js"');
+  .replace(/href="style\.css(\?[^"]*)?"/, 'href="style.min.css$1"')
+  .replace(/src="script\.js(\?[^"]*)?"/, 'src="script.min.js$1"');
 compiledHTML = minifyHTML(compiledHTML);
 fs.writeFileSync(path.join(DIST_DIR, 'index.html'), compiledHTML, 'utf8');
 
