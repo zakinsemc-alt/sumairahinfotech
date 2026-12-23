@@ -1578,6 +1578,52 @@ textarea {
   color: #0f172a;
 }
 
+/* Compact GST Registration Corner Card */
+.gst-corner-card {
+  margin-top: 16px;
+  padding: 10px 12px;
+  max-width: 300px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid #bae6fd;
+  border-left: 3px solid #0284c7;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(2, 132, 199, 0.06);
+}
+
+.gst-corner-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0284c7;
+  margin-bottom: 4px;
+}
+
+.gst-corner-number {
+  font-size: 0.8rem;
+  color: #334155;
+  margin-bottom: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.gst-corner-number strong {
+  color: #0f172a;
+  letter-spacing: 0.03em;
+}
+
+.gst-corner-meta {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #64748b;
+}
+
+.gst-corner-meta strong {
+  color: #334155;
+}
+
 /* ==========================================================================
    Floating WhatsApp Button & Back to Top
    ========================================================================== */
