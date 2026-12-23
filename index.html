@@ -1084,10 +1084,19 @@
         </div>
       </div>
 
-      <!-- Results Count Bar -->
+      <!-- Results Count & Scroll Controls Bar -->
       <div class="clients-results-bar">
         <div>Showing <strong id="clientResultsCount">76</strong> of 76 prestigious clients</div>
-        <div style="font-size: 0.85rem; color: #94a3b8;">* Verified installations & service client base</div>
+        <div class="clients-scroll-actions">
+          <button type="button" class="clients-scroll-btn" id="clientsScrollUp" aria-label="Scroll client list up">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+            <span>Scroll Up</span>
+          </button>
+          <button type="button" class="clients-scroll-btn" id="clientsScrollDown" aria-label="Scroll client list down">
+            <span>Scroll Down</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+        </div>
       </div>
 
       <!-- Clients Directory Grid -->

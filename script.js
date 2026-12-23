@@ -258,6 +258,35 @@ function setupClientsFilter() {
 
   // Ensure initial client state and count are accurate on load
   applyClientFilters();
+
+  // Setup Clients Window Scroll Up / Down Buttons
+  setupClientsScrollControls();
+}
+
+function setupClientsScrollControls() {
+  const grid = document.getElementById('clientsGrid');
+  const scrollUpBtn = document.getElementById('clientsScrollUp');
+  const scrollDownBtn = document.getElementById('clientsScrollDown');
+  if (!grid || !scrollUpBtn || !scrollDownBtn) return;
+
+  const updateScrollButtonStates = () => {
+    const atTop = grid.scrollTop <= 2;
+    const atBottom = grid.scrollTop + grid.clientHeight >= grid.scrollHeight - 2;
+    scrollUpBtn.disabled = atTop;
+    scrollDownBtn.disabled = atBottom;
+  };
+
+  scrollUpBtn.addEventListener('click', () => {
+    grid.scrollBy({ top: -280, behavior: 'smooth' });
+  });
+
+  scrollDownBtn.addEventListener('click', () => {
+    grid.scrollBy({ top: 280, behavior: 'smooth' });
+  });
+
+  grid.addEventListener('scroll', updateScrollButtonStates);
+  window.addEventListener('resize', updateScrollButtonStates);
+  updateScrollButtonStates();
 }
 
 function applyClientFilters() {
@@ -290,6 +319,12 @@ function applyClientFilters() {
 
   if (emptyMsg) {
     emptyMsg.style.display = (visibleCount === 0) ? 'block' : 'none';
+  }
+
+  const grid = document.getElementById('clientsGrid');
+  if (grid) {
+    grid.scrollTop = 0;
+    grid.dispatchEvent(new Event('scroll'));
   }
 }
 
