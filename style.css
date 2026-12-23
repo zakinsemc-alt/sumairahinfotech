@@ -1335,7 +1335,7 @@ textarea {
   border-radius: var(--radius-lg);
   padding: 28px 32px;
   box-shadow: 0 10px 30px rgba(2, 132, 199, 0.08);
-  margin-bottom: 32px;
+  margin-bottom: 0;
 }
 
 .reviews-cta-left {

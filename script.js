@@ -261,48 +261,6 @@ function setupClientsFilter() {
 
   // Setup Clients Window Scroll Up / Down Buttons
   setupClientsScrollControls();
-
-  // Setup Sample Reviews Filter & Scroll Controls
-  setupReviewsControls();
-}
-
-function setupReviewsControls() {
-  const grid = document.getElementById('reviewsGrid');
-  const tabs = document.querySelectorAll('.reviews-tab-btn');
-  const scrollUpBtn = document.getElementById('reviewsScrollUp');
-  const scrollDownBtn = document.getElementById('reviewsScrollDown');
-  if (!grid) return;
-
-  const updateButtons = () => {
-    if (!scrollUpBtn || !scrollDownBtn) return;
-    scrollUpBtn.disabled = grid.scrollTop <= 2;
-    scrollDownBtn.disabled = grid.scrollTop + grid.clientHeight >= grid.scrollHeight - 2;
-  };
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      const filter = tab.getAttribute('data-review-filter');
-      grid.querySelectorAll('.sample-review-card').forEach(card => {
-        const match = filter === 'all' || card.getAttribute('data-review-cat') === filter;
-        card.style.display = match ? 'flex' : 'none';
-      });
-      grid.scrollTop = 0;
-      updateButtons();
-    });
-  });
-
-  if (scrollUpBtn) {
-    scrollUpBtn.addEventListener('click', () => grid.scrollBy({ top: -260, behavior: 'smooth' }));
-  }
-  if (scrollDownBtn) {
-    scrollDownBtn.addEventListener('click', () => grid.scrollBy({ top: 260, behavior: 'smooth' }));
-  }
-
-  grid.addEventListener('scroll', updateButtons);
-  window.addEventListener('resize', updateButtons);
-  updateButtons();
 }
 
 function setupClientsScrollControls() {
