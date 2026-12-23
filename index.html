@@ -43,7 +43,7 @@
   <link rel="icon" type="image/jpeg" href="assets/tech_logo.jpg">
   <link rel="alternate icon" href="tech_logo.jpg">
 
-  <link rel="stylesheet" href="style.css?v=20261224a">
+  <link rel="stylesheet" href="style.css?v=20261224b">
 </head>
 <body>
 
@@ -1808,36 +1808,295 @@
         </div>
       </div>
 
-      <!-- Verified Customer Reviews Grid: add real customer reviews inside the slots below -->
-      <div class="reviews-grid">
-        <!-- Real Review Slot 1 -->
-        <div class="review-placeholder-card">
-          <div class="review-slot-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+      <!-- Transparent Sample Notice -->
+      <div class="reviews-demo-notice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <div><strong>Template Preview Mode:</strong> Below are <strong>20 clearly marked sample review placeholders</strong> (one for every product &amp; service). Replace each card with a genuine customer review as you collect them.</div>
+      </div>
+
+      <!-- Review Category Filter & Scroll Controls -->
+      <div class="reviews-toolbar">
+        <div class="reviews-filter-tabs">
+          <button type="button" class="reviews-tab-btn active" data-review-filter="all">All Services (20)</button>
+          <button type="button" class="reviews-tab-btn" data-review-filter="security">Security (3)</button>
+          <button type="button" class="reviews-tab-btn" data-review-filter="access">Access Control (5)</button>
+          <button type="button" class="reviews-tab-btn" data-review-filter="education">Education (4)</button>
+          <button type="button" class="reviews-tab-btn" data-review-filter="software">Software (3)</button>
+          <button type="button" class="reviews-tab-btn" data-review-filter="network">Networking &amp; IT (5)</button>
+        </div>
+        <div class="clients-scroll-actions">
+          <button type="button" class="clients-scroll-btn" id="reviewsScrollUp" aria-label="Scroll reviews up">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+            <span>Scroll Up</span>
+          </button>
+          <button type="button" class="clients-scroll-btn" id="reviewsScrollDown" aria-label="Scroll reviews down">
+            <span>Scroll Down</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Sample Review Templates Window -->
+      <div class="reviews-scroll-window" id="reviewsGrid">
+
+        <div class="sample-review-card" data-review-cat="security">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #1</span>
+            <span class="sample-service-tag">Security</span>
           </div>
-          <h4>Featured Client Review</h4>
-          <p>Space reserved for a verified customer testimonial. Share your experience with our team to be featured here.</p>
-          <span class="review-slot-tag">Verified Reviews Coming Soon</span>
+          <h4 class="sample-review-service">CCTV Surveillance Systems</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering camera clarity, night vision, NVR/DVR setup, mobile remote viewing, and installation neatness.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
         </div>
 
-        <!-- Real Review Slot 2 -->
-        <div class="review-placeholder-card">
-          <div class="review-slot-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+        <div class="sample-review-card" data-review-cat="security">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #2</span>
+            <span class="sample-service-tag">Security</span>
           </div>
-          <h4>Education &amp; Campus Review</h4>
-          <p>Space reserved for verified feedback from schools, colleges, and universities served across Guwahati &amp; Assam.</p>
-          <span class="review-slot-tag">Verified Reviews Coming Soon</span>
+          <h4 class="sample-review-service">Intelligent Alarm System</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering sensor accuracy, siren response, SMS/call alerts, and perimeter protection.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
         </div>
 
-        <!-- Real Review Slot 3 -->
-        <div class="review-placeholder-card">
-          <div class="review-slot-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+        <div class="sample-review-card" data-review-cat="security">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #3</span>
+            <span class="sample-service-tag">Security</span>
           </div>
-          <h4>Healthcare &amp; Enterprise Review</h4>
-          <p>Space reserved for verified feedback from hospitals, offices, and commercial partners across Northeast India.</p>
-          <span class="review-slot-tag">Verified Reviews Coming Soon</span>
+          <h4 class="sample-review-service">Metal Detector</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering DFMD/HHMD build quality, sensitivity tuning, and entry screening reliability.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
+        </div>
+
+        <div class="sample-review-card" data-review-cat="access">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #4</span>
+            <span class="sample-service-tag">Access Control</span>
+          </div>
+          <h4 class="sample-review-service">Biometrics Attendance</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering fingerprint/face recognition speed, attendance reports, and payroll integration support.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
+        </div>
+
+        <div class="sample-review-card" data-review-cat="access">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #5</span>
+            <span class="sample-service-tag">Access Control</span>
+          </div>
+          <h4 class="sample-review-service">Door Access Control</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering electromagnetic locks, RFID/keypad entry reliability, and access permissions.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
+        </div>
+
+        <div class="sample-review-card" data-review-cat="access">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #6</span>
+            <span class="sample-service-tag">Access Control</span>
+          </div>
+          <h4 class="sample-review-service">Card & Finger Based Lock</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering smart lock convenience, finish quality, and installation service for hotel/office/home.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
+        </div>
+
+        <div class="sample-review-card" data-review-cat="access">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #7</span>
+            <span class="sample-service-tag">Access Control</span>
+          </div>
+          <h4 class="sample-review-service">RFID Gate, TAG Reader, Tags</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering gate detection accuracy, tag read range, and library/asset tracking performance.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
+        </div>
+
+        <div class="sample-review-card" data-review-cat="access">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #8</span>
+            <span class="sample-service-tag">Access Control</span>
+          </div>
+          <h4 class="sample-review-service">PVC & RFID Cards</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering print sharpness, card durability, chip compatibility, and delivery turnaround.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
+        </div>
+
+        <div class="sample-review-card" data-review-cat="education">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #9</span>
+            <span class="sample-service-tag">Education</span>
+          </div>
+          <h4 class="sample-review-service">Digital Classroom</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering projector/display setup, smart class usability, teacher training, and student engagement.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
+        </div>
+
+        <div class="sample-review-card" data-review-cat="education">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #10</span>
+            <span class="sample-service-tag">Education</span>
+          </div>
+          <h4 class="sample-review-service">ID Card Printer</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering thermal print quality, ribbon/card supply support, and maintenance response.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
+        </div>
+
+        <div class="sample-review-card" data-review-cat="education">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #11</span>
+            <span class="sample-service-tag">Education</span>
+          </div>
+          <h4 class="sample-review-service">Digital Signage</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering 4K display brightness, content scheduling ease, and retail/lobby branding impact.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
+        </div>
+
+        <div class="sample-review-card" data-review-cat="education">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #12</span>
+            <span class="sample-service-tag">Education</span>
+          </div>
+          <h4 class="sample-review-service">Interactive Touch Panel</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering multi-touch responsiveness, boardroom/classroom clarity, and on-site setup.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
+        </div>
+
+        <div class="sample-review-card" data-review-cat="software">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #13</span>
+            <span class="sample-service-tag">Software</span>
+          </div>
+          <h4 class="sample-review-service">Customised Software & Android App</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering custom billing/ERP/app features, ease of use, and ongoing technical support.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
+        </div>
+
+        <div class="sample-review-card" data-review-cat="software">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #14</span>
+            <span class="sample-service-tag">Software</span>
+          </div>
+          <h4 class="sample-review-service">KOHA & SOUL Software</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering library automation, OPAC setup, catalog migration, and librarian training.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
+        </div>
+
+        <div class="sample-review-card" data-review-cat="software">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #15</span>
+            <span class="sample-service-tag">Software</span>
+          </div>
+          <h4 class="sample-review-service">OMR Software Solution</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering sheet scanning speed, evaluation accuracy, and exam result reporting.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
+        </div>
+
+        <div class="sample-review-card" data-review-cat="network">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #16</span>
+            <span class="sample-service-tag">Networking & IT</span>
+          </div>
+          <h4 class="sample-review-service">Intercom (EPABX)</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering voice clarity, extension routing, cabling neatness, and office communication uptime.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
+        </div>
+
+        <div class="sample-review-card" data-review-cat="network">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #17</span>
+            <span class="sample-service-tag">Networking & IT</span>
+          </div>
+          <h4 class="sample-review-service">Remote Working Server</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering secure RDP/VPN speed, Tally/Busy multi-user access, and uptime reliability.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
+        </div>
+
+        <div class="sample-review-card" data-review-cat="network">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #18</span>
+            <span class="sample-service-tag">Networking & IT</span>
+          </div>
+          <h4 class="sample-review-service">Thin Client, N-Computing</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering computer lab cost savings, power efficiency, and smooth desktop virtualization.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
+        </div>
+
+        <div class="sample-review-card" data-review-cat="network">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #19</span>
+            <span class="sample-service-tag">Networking & IT</span>
+          </div>
+          <h4 class="sample-review-service">Hardware & Networking</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering structured LAN cabling, server rack organization, fiber links, and network stability.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
+        </div>
+
+        <div class="sample-review-card" data-review-cat="network">
+          <div class="sample-review-top">
+            <span class="sample-review-badge">Sample Placeholder #20</span>
+            <span class="sample-service-tag">Networking & IT</span>
+          </div>
+          <h4 class="sample-review-service">Router, Switch, Access Point</h4>
+          <p class="sample-review-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg> Replace with a real client review covering Wi-Fi coverage, PoE switch performance, VLAN setup, and seamless roaming.</p>
+          <div class="sample-review-footer">
+            <span class="sample-review-author">Client Name Placeholder</span>
+            <span class="sample-review-org">Organization / Location</span>
+          </div>
         </div>
       </div>
     </div>
@@ -2041,6 +2300,6 @@
     <span id="toastMessage">Thank you! Your inquiry has been recorded.</span>
   </div>
 
-  <script src="script.js?v=20261223"></script>
+  <script src="script.js?v=20261224b"></script>
 </body>
 </html>
