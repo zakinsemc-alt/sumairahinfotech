@@ -89,6 +89,7 @@ console.log('[4/5] Copying static assets, images, and deployment configurations.
 const filesToCopy = [
   'netlify.toml',
   '_redirects',
+  '.htaccess',
   'favicon.svg',
   'logo.svg'
 ];
