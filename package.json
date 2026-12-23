@@ -8,7 +8,9 @@
     "compile": "node build.js",
     "start": "node launch.js",
     "launch": "node build.js && node launch.js",
-    "serve": "node launch.js"
+    "serve": "node launch.js",
+    "sync": "node sync-github.js",
+    "publish": "node sync-github.js"
   },
   "keywords": [
     "sumairah-infotech",

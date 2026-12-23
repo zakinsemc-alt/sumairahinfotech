@@ -4,6 +4,7 @@ package-lock.json
 
 # Production / Build output
 dist/
+*.zip
 
 # Operating System files
 .DS_Store
